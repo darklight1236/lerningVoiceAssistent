@@ -1,6 +1,7 @@
 1) библиотеки для анализа и воспроизведения звука
 2) Speech to text - 100% нужен оффлайн (Vosk/OpenAI Whisper)
-3) Text to Speech - pyttsx3 (не работает/много дрочи), Silero
+3) Text to Speech - pyttsx3 (не работает/много дрочи), Silero (установить следующее: # Для CUDA 12.6
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126)
 4) использовать регулярки для поиска команды:
     if re.search(r'(погода|погоду)', command):
         # вызвать функцию для получения погоды

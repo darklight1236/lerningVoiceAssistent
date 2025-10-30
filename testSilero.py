@@ -1,18 +1,20 @@
-# V4
 import torch
+import sounddevice as sd
+import os
 
-language = 'ru'
-model_id = 'v4_ru'
-sample_rate = 48000
-speaker = 'xenia'
-device = torch.device('cpu')
+# ПРЕДЗАГРУЗКА ПРИ СТАРТЕ ПРОГРАММЫ
+device = torch.device('cuda')
+model = torch.package.PackageImporter('model.pt').load_pickle("tts_models", "model")
+model.to(device)
 
-model, example_text = torch.hub.load(repo_or_dir='snakers4/silero-models',
-                                     model='silero_tts',
-                                     language=language,
-                                     speaker=model_id)
-model.to(device)  # gpu or cpu
+# ПРОГРЕВ
+model.apply_tts(text="warmup", speaker='baya', sample_rate=48000)
 
-audio = model.apply_tts(text='Простой пример текста',
-                        speaker=speaker,
-                        sample_rate=sample_rate)
+def instant_speak(text):
+    """Мгновенная озвучка - 1-2 секунды"""
+    audio = model.apply_tts(text=text, speaker='baya', sample_rate=48000)
+    sd.play(audio, 48000)
+    sd.wait()
+
+# Использование
+instant_speak("Теперь это работает быстро!")
